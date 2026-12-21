@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <!--#################### BASE LIST VIEW ####################-->
+
+    <record id="correspondence_letter_list_base_view" model="ir.ui.view">
+        <field name="name">correspondence.letter.list.base.view</field>
+        <field name="model">correspondence.letter</field>
+        <field name="arch" type="xml">
+            <list string="Correspondence Letters">
+                <field name="serial_number"/>
+                <field name="summary"/>
+                <field name="registrar" readonly="1"/>
+            </list>
+        </field>
+    </record>
+
+
+    <!--#################### BASE FORM VIEW ####################-->
+
+    <record id="correspondence_letter_form_base_view" model="ir.ui.view">
+        <field name="name">correspondence.letter.form.base.view</field>
+        <field name="model">correspondence.letter</field>
+        <field name="arch" type="xml">
+            <form string="Letter">
+
+                <header>
+                    <field name="state" widget="statusbar"/>
+                </header>
+
+                <sheet>
+
+                    <div class="oe_title">
+                        <h1>
+                            <field name="serial_number" readonly="True"/>
+                        </h1>
+                    </div>
+
+                    <group name="letter_details">
+                        <group name="letter_information">
+                            <field name="letter_type" readonly="True"/>
+                            <field name="letter_category"/>
+                            <field name="priority"/>
+                            <field name="confidentiality"/>
+                        </group>
+                        <group name="creation_information">
+                            <field name="create_uid" string="Created By"/>
+                            <field name="create_date"/>
+                            <field name="related_person"/>
+                        </group>
+                    </group>
+
+                    <group name="registration_information">
+                        <group name="registry">
+                            <field name="registry_id"/>
+                            <field name="registry_book_id"/>
+                            <field name="registry_number" readonly="True"/>
+                        </group>
+                        <group name="registrar_information">
+                            <field name="registrar"
+                                   readonly="1"
+                                   invisible="state != 'registered'"/>
+                            <field name="draft_registrar"
+                                   invisible="state != 'draft'"/>
+                        </group>
+                    </group>
+
+                    <group name="recipient_information">
+                        <group name="recipient">
+                            <field name="recipient_partner_id" widget="many2many_tags"/>
+                        </group>
+                        <group name="cc_recipient">
+                            <field name="internal_cc_recipient_id" widget="many2many_tags"/>
+                            <field name="external_cc_recipient_id" widget="many2many_tags"/>
+                        </group>
+                    </group>
+
+                    <group name="content_information">
+                        <field name="summary"/>
+                        <field name="notes"/>
+                    </group>
+
+                    
+                    <group name="attachment_information">
+                        <field name="attachment_ids" widget="many2many_binary"/>
+                    </group>
+                    
+
+                </sheet>
+
+                <chatter/>
+
+            </form>
+        </field>
+    </record>
+
+
+    <!--#################### INCOMING LETTER FORM ####################-->
+
+    <record id="correspondence_letter_form_incoming_view" model="ir.ui.view">
+        <field name="name">correspondence.letter.form.incoming.view</field>
+        <field name="model">correspondence.letter</field>
+        <field name="inherit_id" ref="correspondence_letter_form_base_view"/>
+        <field name="mode">primary</field>
+        <field name="arch" type="xml">
+
+            <xpath expr="//form/header/field[@name='state']" position="attributes">
+                <attribute name="statusbar_visible">registrable,registered</attribute>
+            </xpath>
+
+            <xpath expr="//form/header" position="inside">
+                <button name="action_register"
+                        type="object"
+                        string="Register"
+                        class="btn-primary"
+                        invisible="state not in ('to_register','registrable')"/>
+                <button name="open_action_forward_wizard"
+                        type="object"
+                        string="Forward"
+                        class="btn-primary"
+                        invisible="state != 'registered'"/>
+            </xpath>
+
+            <xpath expr="//group[@name='recipient_information']" position="before">
+                <group name="incoming_information">
+                    <field name="external_sender_id"/>
+                    <field name="incoming_letter_number"/>
+                    <field name="incoming_letter_date"/>
+                </group>
+            </xpath>
+
+        </field>
+    </record>
+
+
+    <!--#################### INTERNAL / OUTGOING LETTER FORM ####################-->
+
+    <record id="correspondence_letter_form_internal_outgoing_view" model="ir.ui.view">
+        <field name="name">correspondence.letter.form.internal.outgoing.view</field>
+        <field name="model">correspondence.letter</field>
+        <field name="inherit_id" ref="correspondence_letter_form_base_view"/>
+        <field name="mode">primary</field>
+        <field name="arch" type="xml">
+
+            <xpath expr="//form/header/field[@name='state']" position="attributes">
+                <attribute name="statusbar_visible">draft,initially_referenced,with_first_signatory,with_second_signatory,to_register,registered</attribute>
+            </xpath>
+
+            <xpath expr="//form/header" position="inside">
+                <button name="action_initial_reference"
+                        type="object"
+                        string="Initial Forward"
+                        invisible="state != 'draft'"/>
+                <button name="action_reference"
+                        type="object"
+                        string="Forward"
+                        invisible="state != 'initially_referenced'"/>
+                <button name="action_send_to_first_signatory"
+                        type="object"
+                        string="Send for Signature"
+                        invisible="state != 'initially_referenced'"/>
+                <button name="action_send_to_second_signatory"
+                        type="object"
+                        string="Send for Final Signature"
+                        invisible="state != 'with_first_signatory' or not second_signatory"/>
+                <button name="action_send_to_register"
+                        type="object"
+                        string="Send to Registrar"
+                        invisible="(state != 'with_first_signatory' and state != 'with_second_signatory') or (state == 'with_first_signatory' and second_signatory)"/>
+                <button name="action_register"
+                        type="object"
+                        string="Register"
+                        invisible="(state != 'to_register') and (state != 'with_second_signatory' or second_signatory) and (state != 'with_first_signatory' or not second_signatory)"/>
+            </xpath>
+
+            <xpath expr="//group[@name='registration_information']" position="before">
+                <group name="signatory_information">
+                    <group name="signatories">
+                        <field name="first_signatory"/>
+                    </group>
+                    <group name="final_signatory">
+                        <field name="second_signatory"/>
+                    </group>
+                </group>
+            </xpath>
+
+        </field>
+    </record>
+
+
+    <!--#################### ACTIONS ####################-->
+
+    <record id="action_correspondence_letter" model="ir.actions.act_window">
+        <field name="name">Letters</field>
+        <field name="res_model">correspondence.letter</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_correspondence_letter_incoming" model="ir.actions.act_window">
+        <field name="name">Incoming Letter</field>
+        <field name="res_model">correspondence.letter</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="correspondence_letter_form_incoming_view"/>
+        <field name="domain">[('letter_type', '=', 'incoming')]</field>
+        <field name="context">{'default_letter_type': 'incoming', 'default_state': 'registrable'}</field>
+    </record>
+
+    <record id="action_correspondence_letter_internal" model="ir.actions.act_window">
+        <field name="name">Internal Letter</field>
+        <field name="res_model">correspondence.letter</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('letter_type', '=', 'internal')]</field>
+        <field name="context">{'default_letter_type': 'internal', 'default_state': 'registrable'}</field>
+    </record>
+
+    <record id="action_correspondence_letter_outgoing" model="ir.actions.act_window">
+        <field name="name">Outgoing Letter</field>
+        <field name="res_model">correspondence.letter</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('letter_type', '=', 'outgoing')]</field>
+        <field name="context">{'default_letter_type': 'outgoing', 'default_state': 'registrable'}</field>
+    </record>
+
+    <record id="action_correspondence_letter_draft_internal" model="ir.actions.act_window">
+        <field name="name">Draft Internal Letter</field>
+        <field name="res_model">correspondence.letter</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="correspondence_letter_form_internal_outgoing_view"/>
+        <field name="domain">[('letter_type', '=', 'internal'), ('state', '=', 'draft')]</field>
+        <field name="context">{'default_letter_type': 'internal', 'default_state': 'draft'}</field>
+    </record>
+
+    <record id="action_correspondence_letter_draft_outgoing" model="ir.actions.act_window">
+        <field name="name">Draft Outgoing Letter</field>
+        <field name="res_model">correspondence.letter</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="correspondence_letter_form_internal_outgoing_view"/>
+        <field name="domain">[('letter_type', '=', 'outgoing'), ('state', '=', 'draft')]</field>
+        <field name="context">{'default_letter_type': 'outgoing', 'default_state': 'draft'}</field>
+    </record>
+
+</odoo>

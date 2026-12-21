@@ -1,0 +1,16 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_registry_user,registry user,model_correspondence_registry,group_correspondence_user,1,0,0,0
+access_registry_admin,registry admin,model_correspondence_registry,group_correspondence_admin,1,1,1,1
+access_registry_book_user,registry book user,model_correspondence_registry_book,group_correspondence_user,1,0,0,0
+access_registry_book_admin,registry book admin,model_correspondence_registry_book,group_correspondence_admin,1,1,1,1
+access_letter_user,letter user,model_correspondence_letter,group_correspondence_user,1,1,1,0
+access_letter_admin,letter admin,model_correspondence_letter,group_correspondence_admin,1,1,1,1
+access_category_user,category user,model_correspondence_letter_category,group_correspondence_user,1,0,0,0
+access_category_admin,category admin,model_correspondence_letter_category,group_correspondence_admin,1,1,1,1
+access_reference_user,reference user,model_correspondence_reference,group_correspondence_user,1,0,1,0
+access_reference_admin,reference admin,model_correspondence_reference,group_correspondence_admin,1,1,1,1
+access_wizard_user,wizard user,model_correspondence_reference_wizard,group_correspondence_user,1,1,1,1
+access_position_user,position user,model_correspondence_position,group_correspondence_user,1,0,0,0
+access_position_admin,position admin,model_correspondence_position,group_correspondence_admin,1,1,1,1
+access_permission_user,permission user,model_correspondence_position_permissions,group_correspondence_user,1,0,0,0
+access_permission_admin,permission admin,model_correspondence_position_permissions,group_correspondence_admin,1,1,1,1

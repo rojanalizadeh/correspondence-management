@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!--########### Letter Rules ############ -->
+
+    <record id="letter_rule_user_read" model="ir.rule">
+        <field name="name">Letter: visible if mine or sent to me / my positions</field>
+        <field name="model_id" ref="model_correspondence_letter"/>
+        <field name="groups" eval="[(4, ref('group_correspondence_user'))]"/>
+        <field name="domain_force">['|', '|', '|', '|', '|', '|', '|',
+            ('create_uid', '=', user.id),
+            ('recipient_position_id.user_id', '=', user.id),
+            ('first_signatory.user_id', '=', user.id),
+            ('second_signatory.user_id', '=', user.id),
+            ('registrar.user_id', '=', user.id),
+            ('recipient_partner_id', '=', user.partner_id.id),
+            ('internal_cc_recipient_id', '=', user.id),
+            ('external_cc_recipient_id', '=', user.partner_id.id)]
+        </field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+
+    <record id="letter_rule_user_write" model="ir.rule">
+        <field name="name">Letter: editable only by creator, signatories, registrar</field>
+        <field name="model_id" ref="model_correspondence_letter"/>
+        <field name="groups" eval="[(4, ref('group_correspondence_user'))]"/>
+        <field name="domain_force">['|', '|', '|',
+            ('create_uid', '=', user.id),
+            ('first_signatory.user_id', '=', user.id),
+            ('second_signatory.user_id', '=', user.id),
+            ('registrar.user_id', '=', user.id)]
+        </field>
+        <field name="perm_read" eval="False"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="letter_rule_admin" model="ir.rule">
+        <field name="name">Letter: correspondence administrators see all</field>
+        <field name="model_id" ref="model_correspondence_letter"/>
+        <field name="groups" eval="[(4, ref('group_correspondence_admin'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
+    <!-- ############# Reference Rules###############-->
+
+    <record id="reference_rule_user_read" model="ir.rule">
+    <field name="name">Reference: visible if addressed to me or on my letters</field>
+    <field name="model_id" ref="model_correspondence_reference"/>
+    <field name="groups" eval="[(4, ref('group_correspondence_user'))]"/>
+    <field name="domain_force">['|', '|', '|', '|', '|',
+        ('recipient_position_id.user_id', '=', user.id),
+        ('cc_recipient_id', 'in', [user.id]),
+        ('letter_id.create_uid', '=', user.id),
+        ('letter_id.first_signatory.user_id', '=', user.id),
+        ('letter_id.second_signatory.user_id', '=', user.id),
+        ('letter_id.registrar.user_id', '=', user.id)]
+    </field>
+    <field name="perm_read" eval="True"/>
+    <field name="perm_write" eval="False"/>
+    <field name="perm_create" eval="False"/>
+    <field name="perm_unlink" eval="False"/>
+</record>
+
+<record id="reference_rule_admin" model="ir.rule">
+    <field name="name">Reference: administrators see all</field>
+    <field name="model_id" ref="model_correspondence_reference"/>
+    <field name="groups" eval="[(4, ref('group_correspondence_admin'))]"/>
+    <field name="domain_force">[(1, '=', 1)]</field>
+</record>
+
+
+</odoo>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="permission_register_incoming" model="correspondence.position.permissions">
+        <field name="name">Can Register Incoming</field>
+        <field name="code">register_incoming</field>
+        <field name="sequence">1</field>
+    </record>
+    <record id="permission_register_internal" model="correspondence.position.permissions">
+        <field name="name">Can Register Internal</field>
+        <field name="code">register_internal</field>
+        <field name="sequence">2</field>
+    </record>
+    <record id="permission_register_outgoing" model="correspondence.position.permissions">
+        <field name="name">Can Register Outgoing</field>
+        <field name="code">register_outgoing</field>
+        <field name="sequence">3</field>
+    </record>
+    <record id="permission_create_draft_internal" model="correspondence.position.permissions">
+        <field name="name">Can Create Draft Internal</field>
+        <field name="code">create_internal</field>
+        <field name="sequence">4</field>
+    </record>
+    <record id="permission_create_draft_outgoing" model="correspondence.position.permissions">
+        <field name="name">Can Create Draft Outgoing</field>
+        <field name="code">create_outgoing</field>
+        <field name="sequence">5</field>
+    </record>
+    <record id="sign" model="correspondence.position.permissions">
+        <field name="name">Can Sign</field>
+        <field name="code">sign</field>
+        <field name="sequence">6</field>
+    </record>
+</odoo>

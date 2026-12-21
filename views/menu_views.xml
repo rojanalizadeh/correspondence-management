@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <!-- ##################### HEADER TABS ################################################################-->
+
+    <menuitem id="menu_correspondence_root" name="Correspondence" sequence="10"/>
+    <menuitem id="menu_correspondence_letter" name="Letters"
+              parent="menu_correspondence_root"
+              action="action_correspondence_letter"
+              sequence="20"/>
+    <menuitem id="menu_correspondence_configurations" name="Configurations"
+              parent="menu_correspondence_root"
+              sequence="100"/>
+    <menuitem id="menu_correspondence_registry_configurations" name="Registry"
+              parent="menu_correspondence_configurations"
+              sequence="10"/>
+    <menuitem id="menu_correspondence_position_configurations" name="Organizational Positions"
+              parent="menu_correspondence_configurations"
+              sequence="20"/>
+
+    <!-- ##################### LETTER ITEMS ################################################################-->
+
+    <menuitem id="menu_correspondence_letter_incoming" name="Incoming Letter"
+              parent="menu_correspondence_letter"
+              action="action_correspondence_letter_incoming"
+              sequence="10"/>
+    <menuitem id="menu_correspondence_letter_internal" name="Internal Letter"
+              parent="menu_correspondence_letter"
+              action="action_correspondence_letter_internal"
+              sequence="20"/>
+    <menuitem id="menu_correspondence_letter_outgoing" name="Outgoing Letter"
+              parent="menu_correspondence_letter"
+              action="action_correspondence_letter_outgoing"
+              sequence="30"/>
+    <menuitem id="menu_correspondence_letter_draft_internal" name="Draft Internal Letter"
+              parent="menu_correspondence_letter"
+              action="action_correspondence_letter_draft_internal"
+              sequence="40"/>
+    <menuitem id="menu_correspondence_letter_draft_outgoing" name="Draft Outgoing Letter"
+              parent="menu_correspondence_letter"
+              action="action_correspondence_letter_draft_outgoing"
+              sequence="50"/>
+
+    <!-- ##################### CONFIGURATION ITEMS ################################################################-->
+
+    <menuitem id="menu_correspondence_registry" name="Registries"
+              parent="menu_correspondence_registry_configurations"
+              action="action_correspondence_registry"
+              sequence="10"/>
+    <menuitem id="menu_correspondence_registry_book" name="Registry Books"
+              parent="menu_correspondence_registry_configurations"
+              action="action_correspondence_registry_book"
+              sequence="20"/>
+    <menuitem id="menu_correspondence_position" name="Positions"
+              parent="menu_correspondence_position_configurations"
+              action="action_correspondence_position"
+              sequence="10"/>
+
+</odoo>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo noupdate="1">
+    <record id="seq_correspondence_reference" model="ir.sequence">
+        <field name="name">Reference Number</field>
+        <field name="code">correspondence.letter.reference</field>
+        <field name="prefix">L</field>
+        <field name="padding">4</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+    </record>
+
+
+</odoo>
